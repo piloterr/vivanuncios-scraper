@@ -8,15 +8,15 @@
 
 The **Piloterr Vivanuncios Scraper API** lets you extract public data from Vivanuncios as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Vivanuncios Ad API** — Read one Vivanuncios listing from its URL.
-- **Vivanuncios Search API** — Search Vivanuncios listings by place or results URL.
+- **Vivanuncios Ad API** — Vivanuncios listing API: read one Mexican property listing from its URL, with the price, covered area, address and full listing description.
+- **Vivanuncios Search API** — Search Vivanuncios property listings in Mexico by place or results URL.
 
 Use it for property price monitoring, market analytics, investment sourcing or rental yield models.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Vivanuncios Ad API](#vivanuncios-ad-api) | `/v2/vivanuncios/ad` | 200 | Read one Vivanuncios listing from its URL. Returns the price, the covered area, the address and the full listing text. |
-| [Vivanuncios Search API](#vivanuncios-search-api) | `/v2/vivanuncios/search` | 200 | Search Vivanuncios listings by place or results URL. Returns price, location, area and pagination. |
+| [Vivanuncios Ad API](#vivanuncios-ad-api) | `/v2/vivanuncios/ad` | 200 | Vivanuncios listing API |
+| [Vivanuncios Search API](#vivanuncios-search-api) | `/v2/vivanuncios/search` | 200 | Search Vivanuncios property listings in Mexico by place or results URL. Returns the asking price in MXN or USD, location, area and pagination. |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Vivanuncios Ad API
 
-Read one Vivanuncios listing from its URL. Returns the price, the covered area, the address and the full listing text.
+Vivanuncios listing API: read one Mexican property listing from its URL, with the price, covered area, address and full listing description.
 
 `GET | POST https://api.piloterr.com/v2/vivanuncios/ad` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -186,7 +186,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Vivanuncios Search API
 
-Search Vivanuncios listings by place or results URL. Returns price, location, area and pagination.
+Search Vivanuncios property listings in Mexico by place or results URL. Returns the asking price in MXN or USD, location, area and pagination.
 
 `GET | POST https://api.piloterr.com/v2/vivanuncios/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -359,6 +359,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
 - **One API key, hundreds of sources** — Vivanuncios plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
+- **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
 ## FAQ
 
